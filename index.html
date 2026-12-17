@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="card" aria-labelledby="pageTitle">
+      <header class="card-header">
+        <p class="event-badge">Annual Tech Symposium 2026</p>
+        <h1 id="pageTitle">College Event Registration</h1>
+        <p class="subtitle">
+          Reserve your spot by completing the form below. Fields marked with
+          <span class="required-asterisk" aria-hidden="true">*</span> are required.
+        </p>
+      </header>
+
+      <!-- Registration Form -->
+      <form id="registrationForm" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">
+            Full Name <span class="required-asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g., Aarav Sharma"
+            autocomplete="name"
+            required
+            minlength="3"
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="fullNameError"
+          />
+          <p id="fullNameError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label for="email">
+            Email Address <span class="required-asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="e.g., aarav.sharma@college.edu"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="emailError"
+          />
+          <p id="emailError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone">
+            Phone Number <span class="required-asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="10-digit mobile number"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="tel"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="phoneError"
+          />
+          <p id="phoneError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Year of Study -->
+        <div class="form-group">
+          <label for="year">
+            Year of Study <span class="required-asterisk" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="year"
+            name="year"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="yearError"
+          >
+            <option value="">Select your year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+          <p id="yearError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Workshop Preference -->
+        <div class="form-group">
+          <fieldset
+            id="workshopFieldset"
+            class="workshop-fieldset"
+            aria-describedby="workshopError"
+            aria-invalid="false"
+          >
+            <legend>
+              Workshop Preference <span class="required-asterisk" aria-hidden="true">*</span>
+            </legend>
+            <div class="radio-grid">
+              <label class="radio-card" for="workshopWeb">
+                <input
+                  type="radio"
+                  id="workshopWeb"
+                  name="workshop"
+                  value="Web Development"
+                  required
+                />
+                <span>Web Development</span>
+              </label>
+
+              <label class="radio-card" for="workshopAI">
+                <input
+                  type="radio"
+                  id="workshopAI"
+                  name="workshop"
+                  value="Artificial Intelligence"
+                />
+                <span>Artificial Intelligence</span>
+              </label>
+
+              <label class="radio-card" for="workshopCyber">
+                <input
+                  type="radio"
+                  id="workshopCyber"
+                  name="workshop"
+                  value="Cybersecurity"
+                />
+                <span>Cybersecurity</span>
+              </label>
+
+              <label class="radio-card" for="workshopData">
+                <input
+                  type="radio"
+                  id="workshopData"
+                  name="workshop"
+                  value="Data Science"
+                />
+                <span>Data Science</span>
+              </label>
+            </div>
+          </fieldset>
+          <p id="workshopError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-group">
+          <div class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="termsError"
+            />
+            <label for="terms" class="checkbox-label">
+              I agree to the terms and conditions.
+              <span class="required-asterisk" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <p id="termsError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Register Now</button>
+      </form>
+
+      <!-- Success Confirmation Section -->
+      <section
+        id="successSection"
+        class="success-section"
+        aria-live="polite"
+        tabindex="-1"
+        hidden
+      >
+        <div class="success-icon" aria-hidden="true">✅</div>
+        <h2 class="success-heading">Registration Successful!</h2>
+        <p class="success-subtext">
+          Thank you for registering. Here is a summary of your submission:
+        </p>
+
+        <dl class="summary-list">
+          <div class="summary-item">
+            <dt>Full Name</dt>
+            <dd id="summaryName"></dd>
+          </div>
+          <div class="summary-item">
+            <dt>Email Address</dt>
+            <dd id="summaryEmail"></dd>
+          </div>
+          <div class="summary-item">
+            <dt>Phone Number</dt>
+            <dd id="summaryPhone"></dd>
+          </div>
+          <div class="summary-item">
+            <dt>Year of Study</dt>
+            <dd id="summaryYear"></dd>
+          </div>
+          <div class="summary-item">
+            <dt>Selected Workshop</dt>
+            <dd id="summaryWorkshop"></dd>
+          </div>
+          <div class="summary-item">
+            <dt>Terms &amp; Conditions</dt>
+            <dd id="summaryTerms">Accepted</dd>
+          </div>
+        </dl>
+
+        <button type="button" id="registerAnotherBtn" class="btn-secondary">
+          Register Another Student
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
